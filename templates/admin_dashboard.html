@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – EduTrack{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_sub %}Welcome back, {{ session.name }} 👋{% endblock %}
+
+{% block content %}
+<!-- Stat cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+      <div class="stat-value">{{ stats.students }}</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon cyan"><i class="bi bi-book-fill"></i></div>
+      <div class="stat-value">{{ stats.subjects }}</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-clipboard-check-fill"></i></div>
+      <div class="stat-value">{{ stats.results }}</div>
+      <div class="stat-label">Results Entered</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon yellow"><i class="bi bi-award-fill"></i></div>
+      <div class="stat-value">{{ stats.avg_score }}%</div>
+      <div class="stat-label">Avg Score</div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick actions -->
+<div class="row g-3 mb-4">
+  <div class="col-12">
+    <div class="card p-3">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <span style="font-size:.8rem;font-weight:600;color:var(--muted);margin-right:4px">QUICK ACTIONS</span>
+        <a href="{{ url_for('add_student') }}" class="btn-primary-custom text-decoration-none">
+          <i class="bi bi-person-plus"></i> Add Student
+        </a>
+        <a href="{{ url_for('manage_subjects') }}" class="btn-primary-custom text-decoration-none" style="background:#0891b2">
+          <i class="bi bi-plus-circle"></i> Add Subject
+        </a>
+        <a href="{{ url_for('manage_results') }}" class="btn-primary-custom text-decoration-none" style="background:#059669">
+          <i class="bi bi-bar-chart-line"></i> Enter Result
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent results table -->
+<div class="card">
+  <div class="card-header-custom">
+    <div class="card-title">Recent Results</div>
+    <a href="{{ url_for('manage_results') }}" style="font-size:.82rem;color:var(--primary);text-decoration:none;font-weight:600">
+      View all <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Subject</th>
+          <th>Score</th>
+          <th>Grade</th>
+          <th>Percentage</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recent_results %}
+        {% set pct = ((r.marks_obtained / r.max_marks) * 100) | round(1) %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="user-avatar" style="width:32px;height:32px;font-size:.78rem;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">
+                {{ r.full_name[0] | upper }}
+              </div>
+              <span style="font-weight:500">{{ r.full_name }}</span>
+            </div>
+          </td>
+          <td style="color:var(--muted)">{{ r.subject_name }}</td>
+          <td><strong>{{ r.marks_obtained }}</strong><span style="color:var(--muted)"> / {{ r.max_marks }}</span></td>
+          <td>
+            <span class="grade-badge grade-{{ r.grade | replace('+','plus') }}">{{ r.grade }}</span>
+          </td>
+          <td>
+            <div style="min-width:100px">
+              <div style="font-size:.8rem;font-weight:600;margin-bottom:4px">{{ pct }}%</div>
+              <div class="progress-custom">
+                <div class="progress-bar-custom" style="width:{{ pct }}%"></div>
+              </div>
+            </div>
+          </td>
+          <td style="color:var(--muted);font-size:.82rem">{{ r.exam_date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">No results yet. <a href="{{ url_for('manage_results') }}">Add the first one.</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

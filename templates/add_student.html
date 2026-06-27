@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Add Student – EduTrack{% endblock %}
+{% block page_title %}Add Student{% endblock %}
+{% block page_sub %}Enroll a new student{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <h6 style="font-weight:700;margin-bottom:22px;color:var(--text)">Student Information</h6>
+      <form method="POST">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label-custom">Full Name *</label>
+            <input type="text" name="full_name" class="form-control-custom" placeholder="e.g. Riya Sharma" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-custom">Username *</label>
+            <input type="text" name="username" class="form-control-custom" placeholder="e.g. riya2024" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-custom">Email</label>
+            <input type="email" name="email" class="form-control-custom" placeholder="riya@school.com">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-custom">Roll Number</label>
+            <input type="text" name="roll_number" class="form-control-custom" placeholder="CS2024001">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-custom">Class / Section</label>
+            <input type="text" name="class_name" class="form-control-custom" placeholder="CS-A">
+          </div>
+          <div class="col-12">
+            <label class="form-label-custom">Password *</label>
+            <input type="password" name="password" class="form-control-custom" placeholder="Set a password" required>
+          </div>
+          <div class="col-12 d-flex gap-2 mt-2">
+            <button type="submit" class="btn-primary-custom"><i class="bi bi-person-plus"></i> Add Student</button>
+            <a href="{{ url_for('manage_students') }}" class="btn-primary-custom text-decoration-none" style="background:#64748b">Cancel</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

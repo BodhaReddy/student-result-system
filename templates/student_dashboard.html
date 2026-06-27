@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}My Results – EduTrack{% endblock %}
+{% block page_title %}My Results{% endblock %}
+{% block page_sub %}{{ student.class_name }} · Roll No. {{ student.roll_number or 'N/A' }}{% endblock %}
+
+{% block content %}
+<!-- Summary cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="bi bi-clipboard-data-fill"></i></div>
+      <div class="stat-value">{{ results | length }}</div>
+      <div class="stat-label">Subjects Taken</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-trophy-fill"></i></div>
+      <div class="stat-value">{{ total }}</div>
+      <div class="stat-label">Total Marks</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon cyan"><i class="bi bi-percent"></i></div>
+      <div class="stat-value">{{ percentage }}%</div>
+      <div class="stat-label">Overall Percentage</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon yellow"><i class="bi bi-award-fill"></i></div>
+      <div class="stat-value">
+        {% if percentage >= 90 %}A+
+        {% elif percentage >= 80 %}A
+        {% elif percentage >= 70 %}B
+        {% elif percentage >= 60 %}C
+        {% elif percentage >= 50 %}D
+        {% else %}F{% endif %}
+      </div>
+      <div class="stat-label">Overall Grade</div>
+    </div>
+  </div>
+</div>
+
+<!-- Overall progress bar -->
+{% if results %}
+<div class="card p-4 mb-4">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <span style="font-weight:700;font-size:.95rem">Overall Performance</span>
+    <span style="font-weight:700;color:var(--primary)">{{ total }} / {{ max_total }}</span>
+  </div>
+  <div class="progress-custom" style="height:12px">
+    <div class="progress-bar-custom" style="width:{{ percentage }}%"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.75rem;color:var(--muted)">
+    <span>0</span>
+    <span>{{ percentage }}% scored</span>
+    <span>{{ max_total }}</span>
+  </div>
+</div>
+{% endif %}
+
+<!-- Subject-wise results -->
+<div class="card">
+  <div class="card-header-custom">
+    <div class="card-title">Subject-wise Results</div>
+  </div>
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Subject</th>
+          <th>Marks</th>
+          <th>Grade</th>
+          <th>Performance</th>
+          <th>Exam Date</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        {% set pct = ((r.marks_obtained / r.max_marks) * 100) | round(1) %}
+        <tr>
+          <td style="color:var(--muted);font-size:.82rem">{{ loop.index }}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:34px;height:34px;border-radius:9px;background:var(--primary-lt);display:flex;align-items:center;justify-content:center;color:var(--primary)">
+                <i class="bi bi-book-fill" style="font-size:.9rem"></i>
+              </div>
+              <span style="font-weight:600">{{ r.subject_name }}</span>
+            </div>
+          </td>
+          <td>
+            <span style="font-weight:700;font-size:1rem">{{ r.marks_obtained }}</span>
+            <span style="color:var(--muted)"> / {{ r.max_marks }}</span>
+          </td>
+          <td><span class="grade-badge grade-{{ r.grade | replace('+','plus') }}">{{ r.grade }}</span></td>
+          <td style="min-width:130px">
+            <div style="font-size:.8rem;font-weight:600;color:{% if pct >= 80 %}var(--success){% elif pct >= 60 %}var(--warning){% else %}var(--danger){% endif %};margin-bottom:4px">
+              {{ pct }}%
+            </div>
+            <div class="progress-custom">
+              <div class="progress-bar-custom" style="width:{{ pct }}%;background:{% if pct >= 80 %}linear-gradient(90deg,#10b981,#06b6d4){% elif pct >= 60 %}linear-gradient(90deg,#f59e0b,#fb923c){% else %}linear-gradient(90deg,#ef4444,#f97316){% endif %}"></div>
+            </div>
+          </td>
+          <td style="color:var(--muted);font-size:.82rem;white-space:nowrap">{{ r.exam_date }}</td>
+          <td style="color:var(--muted);font-size:.82rem">{{ r.remarks or '—' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" style="text-align:center;color:var(--muted);padding:48px">
+            <i class="bi bi-inbox" style="font-size:2rem;display:block;margin-bottom:8px"></i>
+            No results published yet. Check back later.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

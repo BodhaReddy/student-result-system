@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Students – EduTrack{% endblock %}
+{% block page_title %}Students{% endblock %}
+{% block page_sub %}Manage enrolled students{% endblock %}
+{% block topbar_actions %}
+  <a href="{{ url_for('add_student') }}" class="btn-primary-custom text-decoration-none">
+    <i class="bi bi-person-plus"></i> Add Student
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header-custom">
+    <div class="card-title">All Students <span style="font-size:.8rem;font-weight:400;color:var(--muted);margin-left:8px">{{ students | length }} total</span></div>
+    <div class="search-wrap">
+      <i class="bi bi-search"></i>
+      <input type="text" class="form-control-custom" id="searchInput" placeholder="Search students…" style="width:220px">
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tbl" id="studentTable">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Roll No.</th>
+          <th>Class</th>
+          <th>Email</th>
+          <th>Results</th>
+          <th>Avg Marks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0">
+                {{ s.full_name[0] | upper }}
+              </div>
+              <div>
+                <div style="font-weight:600">{{ s.full_name }}</div>
+                <div style="font-size:.75rem;color:var(--muted)">@{{ s.username }}</div>
+              </div>
+            </div>
+          </td>
+          <td><span style="font-family:monospace;font-size:.85rem;background:var(--bg);padding:3px 8px;border-radius:6px">{{ s.roll_number or '—' }}</span></td>
+          <td>{{ s.class_name or '—' }}</td>
+          <td style="color:var(--muted);font-size:.85rem">{{ s.email or '—' }}</td>
+          <td>
+            <span style="background:#eef2ff;color:var(--primary);padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:600">
+              {{ s.result_count }}
+            </span>
+          </td>
+          <td>
+            {% if s.avg_marks %}
+              <strong>{{ "%.1f"|format(s.avg_marks) }}</strong>
+            {% else %}
+              <span style="color:var(--muted)">—</span>
+            {% endif %}
+          </td>
+          <td>
+            <form method="POST" action="{{ url_for('delete_student', student_id=s.id) }}"
+                  onsubmit="return confirm('Remove {{ s.full_name }} and all their results?')">
+              <button type="submit" class="btn-danger-sm"><i class="bi bi-trash"></i> Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px">
+          No students yet. <a href="{{ url_for('add_student') }}">Add the first student.</a>
+        </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('#studentTable tbody tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+</script>
+{% endblock %}

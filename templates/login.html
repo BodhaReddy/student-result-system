@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login – EduTrack</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root { --primary:#4f46e5; --accent:#06b6d4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Inter',sans-serif; min-height:100vh; display:flex; background:#f8fafc; }
+
+.left-panel {
+  width: 45%; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px; position: relative; overflow: hidden;
+}
+.left-panel::before {
+  content: ''; position: absolute; width: 400px; height: 400px;
+  background: rgba(255,255,255,.06); border-radius: 50%;
+  top: -100px; left: -100px;
+}
+.left-panel::after {
+  content: ''; position: absolute; width: 300px; height: 300px;
+  background: rgba(255,255,255,.06); border-radius: 50%;
+  bottom: -80px; right: -60px;
+}
+.left-content { position: relative; z-index: 1; text-align: center; color: #fff; }
+.brand-icon {
+  width: 72px; height: 72px; background: rgba(255,255,255,.2);
+  border-radius: 20px; display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; margin: 0 auto 24px;
+  backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.3);
+}
+.brand-title { font-family:'Space Grotesk',sans-serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
+.brand-desc  { font-size: .95rem; opacity: .85; line-height: 1.6; max-width: 300px; }
+
+.feature-list { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.feature-item { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.9); font-size: .9rem; }
+.feature-item i { font-size: 1.1rem; background: rgba(255,255,255,.2); padding: 6px; border-radius: 8px; }
+
+.right-panel {
+  flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 32px;
+}
+.login-card {
+  width: 100%; max-width: 420px;
+}
+.login-title   { font-family:'Space Grotesk',sans-serif; font-size: 1.75rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+.login-sub     { font-size: .875rem; color: #64748b; margin-bottom: 32px; }
+
+.form-group    { margin-bottom: 18px; }
+.form-label    { font-size: .82rem; font-weight: 600; color: #1e293b; margin-bottom: 6px; display: block; }
+.input-wrap    { position: relative; }
+.input-wrap i  { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: .95rem; }
+.form-input {
+  width: 100%; padding: 11px 13px 11px 38px;
+  border: 1.5px solid #e2e8f0; border-radius: 10px;
+  font-size: .9rem; color: #1e293b; background: #fff;
+  transition: border-color .15s, box-shadow .15s; outline: none;
+}
+.form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
+
+.toggle-pw { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; }
+
+.btn-login {
+  width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff; border: none; border-radius: 10px; font-size: .95rem; font-weight: 600;
+  cursor: pointer; transition: all .2s; margin-top: 8px;
+}
+.btn-login:hover { opacity: .92; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,70,229,.3); }
+
+.alert-err {
+  background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5;
+  border-radius: 10px; padding: 11px 14px; font-size: .85rem;
+  display: flex; align-items: center; gap: 8px; margin-bottom: 20px;
+}
+
+.demo-creds {
+  margin-top: 24px; padding: 14px; background: #f8fafc;
+  border: 1px solid #e2e8f0; border-radius: 10px;
+}
+.demo-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; margin-bottom: 8px; }
+.demo-row   { display: flex; justify-content: space-between; font-size: .82rem; margin-bottom: 4px; }
+.demo-key   { color: #64748b; }
+.demo-val   { font-weight: 600; color: #1e293b; }
+
+@media (max-width: 768px) {
+  .left-panel { display: none; }
+  .right-panel { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Left decorative panel -->
+<div class="left-panel">
+  <div class="left-content">
+    <div class="brand-icon"><i class="bi bi-mortarboard-fill"></i></div>
+    <h1 class="brand-title">EduTrack</h1>
+    <p class="brand-desc">Streamlined student result management for modern educational institutions.</p>
+    <div class="feature-list">
+      <div class="feature-item"><i class="bi bi-shield-check"></i> Secure role-based access</div>
+      <div class="feature-item"><i class="bi bi-bar-chart-line"></i> Instant result analytics</div>
+      <div class="feature-item"><i class="bi bi-people"></i> Student & admin portals</div>
+    </div>
+  </div>
+</div>
+
+<!-- Right login form -->
+<div class="right-panel">
+  <div class="login-card">
+    <h2 class="login-title">Welcome back</h2>
+    <p class="login-sub">Sign in to your EduTrack account</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="alert-err"><i class="bi bi-exclamation-circle-fill"></i> {{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <div class="input-wrap">
+          <i class="bi bi-person"></i>
+          <input type="text" name="username" class="form-input" placeholder="Enter username" required autofocus>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrap">
+          <i class="bi bi-lock"></i>
+          <input type="password" name="password" class="form-input" id="pw" placeholder="Enter password" required>
+          <button type="button" class="toggle-pw" onclick="togglePw()"><i class="bi bi-eye" id="eye-icon"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="btn-login"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+    </form>
+
+    <div class="demo-creds">
+      <div class="demo-title">Demo Credentials</div>
+      <div class="demo-row"><span class="demo-key">Admin</span><span class="demo-val">admin / admin123</span></div>
+      <div class="demo-row"><span class="demo-key">Student</span><span class="demo-val">riya / student123</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePw() {
+  const pw = document.getElementById('pw');
+  const icon = document.getElementById('eye-icon');
+  if (pw.type === 'password') { pw.type = 'text'; icon.className = 'bi bi-eye-slash'; }
+  else { pw.type = 'password'; icon.className = 'bi bi-eye'; }
+}
+</script>
+</body>
+</html>
